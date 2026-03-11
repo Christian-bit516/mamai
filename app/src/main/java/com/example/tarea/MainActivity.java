@@ -20,12 +20,14 @@ public class MainActivity extends AppCompatActivity {
 
         // Enlace con el botón de la interfaz
         Button btn = findViewById(R.id.btnping);
-        btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                checkConnection();
-            }
-        });
+        if (btn != null) {
+            btn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    checkConnection();
+                }
+            });
+        }
     }
 
     // Método para verificar la conexión a la red (Actualizado para APIs modernas)
@@ -46,11 +48,15 @@ public class MainActivity extends AppCompatActivity {
     // Método que evalúa la conexión y lanza el Toast o la siguiente Actividad
     private void checkConnection() {
         if (isConnected()) {
-            Toast.makeText(MainActivity.this, "¡Estamos conectados!", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(this, MapsActivity.class);
-            startActivity(intent);
+            Toast.makeText(this, "¡Estamos conectados!", Toast.LENGTH_SHORT).show();
+            try {
+                Intent intent = new Intent(this, MapsActivity.class);
+                startActivity(intent);
+            } catch (Exception e) {
+                Toast.makeText(this, "Error: No se encontró la actividad del mapa", Toast.LENGTH_LONG).show();
+            }
         } else {
-            Toast.makeText(MainActivity.this, "No hay conexión a internet", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No hay conexión a internet", Toast.LENGTH_SHORT).show();
         }
     }
 }
